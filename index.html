@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Welcome 😎</title>  <!-- Google Font -->  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1a2a6c, #b21f1f, #fdbb2d);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .envelope {
+      width: 240px;
+      height: 160px;
+      background: #fff;
+      position: relative;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #111;
+      font-weight: 600;
+      animation: float 2.5s ease-in-out infinite;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 120px solid transparent;
+      border-right: 120px solid transparent;
+      border-top: 80px solid #ddd;
+      border-radius: 10px;
+    }
+
+    .hidden { display: none; }
+
+    .emoji {
+      font-size: 140px;
+      animation: pop 0.5s ease-out, shake 1.2s infinite;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .letter {
+      background: white;
+      color: #111;
+      padding: 50px 60px;
+      border-radius: 20px;
+      font-size: 36px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .sub {
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+      color: #444;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(120px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-3deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style></head>
+<body>  <!-- Background Music --><audio id="bgm" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <div id="envelope" class="envelope">
+    Tap to open ✉️
+  </div>  <div id="emoji" class="emoji hidden">🖕</div>  <div id="letter" class="letter hidden">
+    You’re Welcome 🤗
+    <div class="sub">Attitude bhi free mein 😏</div>
+  </div>  <script>
+    const envelope = document.getElementById('envelope');
+    const emoji = document.getElementById('emoji');
+    const letter = document.getElementById('letter');
+    const bgm = document.getElementById('bgm');
+
+    envelope.addEventListener('click', () => {
+      bgm.play();
+      envelope.classList.add('hidden');
+      emoji.classList.remove('hidden');
+    });
+
+    emoji.addEventListener('click', () => {
+      emoji.classList.add('hidden');
+      letter.classList.remove('hidden');
+    });
+  </script></body>
+</html>
